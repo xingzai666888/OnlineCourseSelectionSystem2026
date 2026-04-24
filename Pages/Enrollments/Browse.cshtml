@@ -1,0 +1,113 @@
+@page
+@model OnlineCourseSelectionSystem.Pages.Enrollments.BrowseModel
+@using OnlineCourseSelectionSystem.Models
+
+@{
+    ViewData["Title"] = "课程浏览";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="bi bi-search text-primary"></i>
+            课程浏览
+        </h2>
+        <a asp-page="MyCourses" class="btn btn-outline-secondary">
+            <i class="bi bi-list-check"></i> 我的课表
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Courses.Count == 0)
+    {
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-book fs-1 text-muted"></i>
+                <p class="text-muted mt-3">暂无课程</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var course in Model.Courses)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0">@course.Name</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-muted">@(course.Description ?? "暂无描述")</p>
+                            <div class="small">
+                                <div class="mb-1">
+                                    <i class="bi bi-person-badge"></i>
+                                    <strong>学分：</strong> @course.Credits
+                                </div>
+                                <div class="mb-1">
+                                    <i class="bi bi-clock"></i>
+                                    <strong>时间：</strong> @(course.Schedule ?? "待定")
+                                </div>
+                                <div class="mb-1">
+                                    <i class="bi bi-geo-alt"></i>
+                                    <strong>地点：</strong> @(course.Location ?? "待定")
+                                </div>
+                                <div class="mb-1">
+                                    <i class="bi bi-person"></i>
+                                    <strong>教师：</strong> @course.Teacher?.Name
+                                </div>
+                                <div class="mb-1">
+                                    <i class="bi bi-people"></i>
+                                    <strong>容量：</strong>
+                                    <span class="badge @(course.IsFull ? "bg-danger" : "bg-success")">
+                                        @course.EnrolledCount / @course.Capacity
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <div class="btn-group w-100" role="group">
+                                @if (Model.EnrolledCourseIds.Contains(course.Id))
+                                {
+                                    <span class="btn btn-success btn-sm w-100">
+                                        <i class="bi bi-check-circle"></i> 已选
+                                    </span>
+                                }
+                                else if (course.IsFull)
+                                {
+                                    <span class="btn btn-danger btn-sm w-100">
+                                        <i class="bi bi-x-circle"></i> 已满
+                                    </span>
+                                }
+                                else
+                                {
+                                    <form method="post" asp-page-handler="Enroll" class="w-100">
+                                        <input type="hidden" name="courseId" value="@course.Id" />
+                                        <button type="submit" class="btn btn-primary btn-sm w-100">
+                                            <i class="bi bi-plus-circle"></i> 选课
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

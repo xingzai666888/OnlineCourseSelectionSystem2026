@@ -1,0 +1,31 @@
+@page
+@model ErrorModel
+@{    ViewData["Title"] = "错误";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm mt-5">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-exclamation-triangle"></i> 发生错误
+                    </h4>
+                </div>
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-x-circle fs-1 text-danger mb-4"></i>
+                    <h5 class="mb-3">抱歉，系统发生了错误</h5>
+                    <p class="text-muted mb-4">
+                        @if (Model.ShowRequestId)
+                        {
+                            <p>请求 ID: <code>@Model.RequestId</code></p>
+                        }
+                    </p>
+                    <a href="/" class="btn btn-primary">
+                        <i class="bi bi-home"></i> 返回首页
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

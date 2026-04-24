@@ -1,0 +1,122 @@
+@page
+@model OnlineCourseSelectionSystem.Pages.Courses.DetailsModel
+@using OnlineCourseSelectionSystem.Models
+
+@{
+    ViewData["Title"] = "课程详情";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="bi bi-info-circle-fill text-primary"></i>
+            课程详情
+        </h2>
+        <a asp-page="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> 返回
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">@Model.Course.Name</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <h5 class="text-muted">课程信息</h5>
+                        <table class="table table-borderless">
+                            <tr>
+                                <td class="text-muted" width="120">描述：</td>
+                                <td>@(Model.Course.Description ?? "暂无描述")</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">学分：</td>
+                                <td>@Model.Course.Credits</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">上课时间：</td>
+                                <td>@(Model.Course.Schedule ?? "待定")</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">上课地点：</td>
+                                <td>@(Model.Course.Location ?? "待定")</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">课程容量：</td>
+                                <td>
+                                    <span class="badge @(Model.Course.IsFull ? "bg-danger" : "bg-success")">
+                                        @Model.Course.EnrolledCount / @Model.Course.Capacity
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">创建时间：</td>
+                                <td>@Model.Course.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <h5 class="text-muted">任课教师</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>@Model.TeacherName</h6>
+                                <p class="text-muted">@Model.TeacherEmail</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-secondary text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-people"></i> 选课学生
+            </h4>
+        </div>
+        <div class="card-body">
+            @if (Model.Enrollments.Count == 0)
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-people fs-1 text-muted"></i>
+                    <p class="text-muted mt-3">暂无学生选课</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>学生姓名</th>
+                                <th>邮箱</th>
+                                <th>选课时间</th>
+                                <th>状态</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var enrollment in Model.Enrollments)
+                            {
+                                <tr>
+                                    <td>@enrollment.Student?.Name</td>
+                                    <td>@enrollment.Student?.Email</td>
+                                    <td>@enrollment.EnrollTime.ToString("yyyy-MM-dd HH:mm")</td>
+                                    <td>
+                                        <span class="badge @(enrollment.Status == EnrollmentStatus.Success ? "bg-success" : enrollment.Status == EnrollmentStatus.Pending ? "bg-warning" : "bg-danger")">
+                                            @Html.DisplayNameFor(m => enrollment.Status)
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,102 @@
+@page
+@model OnlineCourseSelectionSystem.Pages.Enrollments.MyCoursesModel
+@using OnlineCourseSelectionSystem.Models
+
+@{
+    ViewData["Title"] = "我的课表";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="bi bi-list-check text-primary"></i>
+            我的课表
+        </h2>
+        <a asp-page="Browse" class="btn btn-outline-secondary">
+            <i class="bi bi-search"></i> 浏览课程
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.Enrollments.Count == 0)
+    {
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-calendar-check fs-1 text-muted"></i>
+                <p class="text-muted mt-3">您还没有选择任何课程</p>
+                <a asp-page="Browse" class="btn btn-primary mt-3">
+                    <i class="bi bi-search"></i> 去选课
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-secondary text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">
+                        <i class="bi bi-calendar"></i> 已选课程
+                    </h4>
+                    <div class="text-white">
+                        <i class="bi bi-award"></i>
+                        <strong>总学分：@Model.TotalCredits</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>课程名称</th>
+                                <th>学分</th>
+                                <th>上课时间</th>
+                                <th>上课地点</th>
+                                <th>教师</th>
+                                <th>选课时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var enrollment in Model.Enrollments)
+                            {
+                                <tr>
+                                    <td>@enrollment.Course?.Name</td>
+                                    <td>@enrollment.Course?.Credits</td>
+                                    <td>@(enrollment.Course?.Schedule ?? "待定")</td>
+                                    <td>@(enrollment.Course?.Location ?? "待定")</td>
+                                    <td>@enrollment.Course?.Teacher?.Name</td>
+                                    <td>@enrollment.EnrollTime.ToString("yyyy-MM-dd HH:mm")</td>
+                                    <td>
+                                        <form method="post" asp-page-handler="Drop" onsubmit="return confirm('确定要退课吗？');">
+                                            <input type="hidden" name="enrollmentId" value="@enrollment.Id" />
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="bi bi-x-circle"></i> 退课
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,40 @@
+@page
+@model OnlineCourseSelectionSystem.Pages.Courses.DeleteModel
+
+@{
+    ViewData["Title"] = "删除课程";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-trash-fill"></i> 确认删除
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <p class="text-center text-muted mb-4">
+                        确定要删除课程 <strong>@Model.Course?.Name</strong> 吗？
+                    </p>
+                    <p class="text-center text-danger">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        此操作不可撤销！
+                    </p>
+                    <form method="post">
+                        <input type="hidden" asp-for="Course.Id" />
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg">
+                                <i class="bi bi-trash"></i> 确认删除
+                            </button>
+                            <a asp-page="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> 取消
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
